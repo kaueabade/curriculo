@@ -6,11 +6,15 @@ Um currículo de página e coluna única. Usa os templates e fontes base do LaTe
 
 Criei este fork do template do [Sourabh](https://github.com/sb2nov/resume) para realizar mudanças ao layout com base no template da [Harshi](https://github.com/harshibar/resume).
 
-## Build usando Docker
+## Comandos
+
+Build via Docker, orquestrado pelo Makefile:
 
 ```sh
-docker build -t latex .
-docker run --rm -i -v "$PWD":/data latex pdflatex sourabh_bajaj_resume.tex
+make            # lista todos os alvos disponíveis
+make build      # builda a imagem Docker e compila o PDF
+make lint       # roda o ChkTeX sobre o .tex (requer chktex instalado localmente)
+make clean      # remove os arquivos auxiliares gerados pelo pdflatex
 ```
 
 ## Pré-visualização
