@@ -1,5 +1,4 @@
-name: Docker Image CI
-
+name: CI Imagem Docker
 on:
   push:
     branches: [ master ]
@@ -8,12 +7,12 @@ on:
 
 jobs:
   compile:
-    name: Compile resume pdf
+    name: Compilar PDF do currículo
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the repo
+      - name: Fazer checkout do repositório
         uses: actions/checkout@v4
-      - name: Run the build process with Docker
+      - name: Executar o processo de build com Docker
         uses: addnab/docker-run-action@v3
         with:
           image: thomasweise/docker-texlive-full:latest
@@ -23,4 +22,4 @@ jobs:
             pdflatex sourabh_bajaj_resume.tex
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: Apply pdflatex changes
+          commit_message: Aplica alterações do pdflatex
