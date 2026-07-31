@@ -1,4 +1,4 @@
-IMAGE_NAME := resume-latex
+IMAGE_NAME := latex
 TEX_FILE   := sourabh_bajaj_resume.tex
 
 .DEFAULT_GOAL := help
