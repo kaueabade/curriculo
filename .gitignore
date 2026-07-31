@@ -1,7 +1,16 @@
-# Archive
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Artefatos de planejamento
+.planning/
+
+# Artefator de arquivamento local
 Archive/
 
-# Core latex/pdflatex auxiliary files:
+# Arquivos de build do latex
 *.aux
 *.lof
 *.log
@@ -16,5 +25,5 @@ Archive/
 .*.lb
 *.synctex.gz
 
-# github action result
+# Resultado do github actions
 semicolon_delimited_script
