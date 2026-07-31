@@ -1,0 +1,26 @@
+# Configuracao do ChkTeX para este repositorio.
+# Uso: chktex -l .chktexrc sourabh_bajaj_resume.tex
+#
+# Os avisos abaixo sao silenciados porque sao falsos positivos
+# inerentes ao estilo deste template (macros proprias sem chaves
+# obrigatorias logo em seguida, datas com en-dash espacado, etc.):
+#
+#   1  - "Command terminated with space": disparado em comandos como
+#        \raggedright, \resumeSubHeadingListStart e \resumeSubheading,
+#        que nao recebem argumento colado ao nome do comando.
+#   8  - "Wrong length of dash": disparado no en-dash espacado usado
+#        em intervalos de datas (ex: "Jan 2014 -- Oct 2016"), que e a
+#        forma correta de tipografar esse tipo de intervalo.
+#   13 - "Intersentence spacing": falso positivo em abreviacoes dentro
+#        dos titulos de formacao/experiencia.
+#   27 - "Could not execute LaTeX command": o ChkTeX nao consegue
+#        resolver \input{glyphtounicode} fora de uma compilacao
+#        completa; nao indica um problema real no arquivo.
+
+CmdLine
+{
+    -n1
+    -n8
+    -n13
+    -n27
+}
