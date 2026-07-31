@@ -8,11 +8,11 @@ Criei este fork do template do [Sourabh](https://github.com/sb2nov/resume) para 
 
 ## Comandos
 
-Build via Docker, orquestrado pelo Makefile:
+Build via Podman, orquestrado pelo Makefile:
 
 ```sh
 make            # lista todos os alvos disponíveis
-make build      # builda a imagem Docker e compila o PDF
+make build      # builda a imagem Podman e compila o PDF
 make lint       # roda o ChkTeX sobre o .tex (requer chktex instalado localmente)
 make clean      # remove os arquivos auxiliares gerados pelo pdflatex
 ```
