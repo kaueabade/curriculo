@@ -5,7 +5,7 @@ This file provides guidance to agentic AI when working with code in this reposit
 ## Visão geral
 
 **Nome:** `resume`
-**Responsabilidade:** currículo em LaTeX de página e coluna única, compilado para PDF via Docker/pdflatex.
+**Responsabilidade:** currículo em LaTeX de página e coluna única, compilado para PDF via container/pdflatex.
 **Dono:** Kauê Abade — fork pessoal do template do [Sourabh Bajaj](https://github.com/sb2nov/resume), com layout inspirado no template da [Harshi](https://github.com/harshibar/resume).
 
 ## Como rodar / testar / construir
@@ -14,13 +14,13 @@ Comandos via Makefile:
 
 ```bash
 make                 # lista alvos disponíveis
-make build           # builda a imagem Docker e compila sourabh_bajaj_resume.tex → .pdf
+make build           # builda a imagem Podman e compila sourabh_bajaj_resume.tex → .pdf
 make lint            # roda chktex -l .chktexrc sobre o .tex
 make clean           # remove arquivos auxiliares do pdflatex (.aux, .log, .out, .synctex.gz, missfont.log)
 ```
 
-Build não tem dependência de sistema além do Docker. `make lint` precisa de
-`chktex` instalado localmente (não faz parte da imagem Docker, que só compila).
+Build não tem dependência de sistema além do Podman. `make lint` precisa de
+`chktex` instalado localmente (não faz parte da imagem Podman, que só compila).
 
 ## Estrutura
 
