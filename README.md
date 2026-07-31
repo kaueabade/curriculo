@@ -1,28 +1,22 @@
-# Resume
+# Currículo
 
-A single-page, one-column resume for software developers. It uses the base latex templates and fonts to provide ease of use and installation when trying to update the resume. The different sections are clearly documented and custom commands are used to provide consistent formatting. The three main sections in the resume are education, experience, and projects.
+Um currículo de página e coluna única. Usa os templates e fontes base do LaTeX para facilitar o uso e a instalação ao atualizar o currículo. As diferentes seções são documentadas e comandos personalizados são usados para manter a formatação consistente. As três seções principais do currículo são formação acadêmica, experiência profissional e projetos.
 
-## Motivation
+## Motivação
 
-I created this template as managing a resume on Google Docs was hard and changing any formatting was too difficult since it had to be applied in multiple places.
+Criei este fork do template do [Sourabh](https://github.com/sb2nov/resume) para realizar mudanças ao layout com base no template da [Harshi](https://github.com/harshibar/resume).
 
-Most currently available templates either focus on two columns, or are multiple pages long that didn't work well for career fairs or online applications.
-
-## Quick start
-
-Get started quickly using [Overleaf](https://www.overleaf.com/latex/templates/software-engineer-resume/gqxmqsvsbdjf) template.
-
-## Build using Docker
+## Build usando Docker
 
 ```sh
 docker build -t latex .
 docker run --rm -i -v "$PWD":/data latex pdflatex sourabh_bajaj_resume.tex
 ```
 
-## Preview
+## Pré-visualização
 
-![Resume Screenshot](/resume_preview.png)
+![Captura de tela do currículo](/resume_preview.png)
 
-## License
+## Licença
 
-Format is MIT but all the data is owned by Sourabh Bajaj.
+O formato é MIT, mas todos os dados são de minha propriedade.
