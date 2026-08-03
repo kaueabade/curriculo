@@ -7,4 +7,4 @@ RUN --mount=type=cache,target=/var/cache/apk \
 WORKDIR /data
 VOLUME ["/data"]
 
-ENTRYPOINT ["pdflatex"]
+ENTRYPOINT ["pdflatex", "-interaction=nonstopmode", "-halt-on-error"]
