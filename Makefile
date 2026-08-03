@@ -1,5 +1,6 @@
-IMAGE_NAME := latex
-TEX_FILE   := kaue_abade_curriculo.tex
+IMAGE_NAME  := latex
+FILE_NAME   := kaue_abade_curriculo
+PREVIEW_DPI := 400
 
 .DEFAULT_GOAL := help
 
@@ -11,12 +12,15 @@ podman-build: ## Constrói a imagem Podman com o TeX Live
 	podman build -f Containerfile -t $(IMAGE_NAME) .
 
 build: podman-build ## Compila o PDF do currículo via container Podman
-	podman run --rm -i -v "$(PWD)":/data:Z $(IMAGE_NAME) $(TEX_FILE)
+	podman run --rm -i -v "$(PWD)":/data:Z $(IMAGE_NAME) "$(FILE_NAME).tex"
+
+preview: build ## Regera o PNG de pré-visualização a partir da 1ª página do PDF
+	pdftoppm -png -r "$(PREVIEW_DPI)" -singlefile "$(FILE_NAME).pdf" "$(FILE_NAME)-preview"
 
 lint: ## Roda o ChkTeX sobre o .tex (precisa de chktex instalado localmente)
-	chktex -l .chktexrc $(TEX_FILE)
+	chktex -l .chktexrc "$(FILE_NAME).tex"
 
 clean: ## Remove os arquivos auxiliares gerados pelo pdflatex
 	rm -f *.aux *.log *.out *.synctex.gz missfont.log
 
-.PHONY: help podman-build build lint clean
+.PHONY: help podman-build build preview lint clean

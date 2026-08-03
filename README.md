@@ -19,7 +19,7 @@ make clean      # remove os arquivos auxiliares gerados pelo pdflatex
 
 ## Pré-visualização
 
-![Captura de tela do currículo](/resume_preview.png)
+![Captura de tela do currículo](/kaue_abade_curriculo-preview.png)
 
 ## Licença
 
