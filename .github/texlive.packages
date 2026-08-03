@@ -1,0 +1,16 @@
+# Um pacote do TeX Live por linha, linhas vazias e comentários são ignorados
+
+# Binários do TeX e núcleo do LaTeX
+scheme-basic
+collection-latexrecommended
+collection-fontsrecommended
+collection-langportuguese
+
+# Pacotes usados pelo currículo e não cobertos pelas coleções acima
+preprint
+titlesec
+enumitem
+fontawesome
+
+# Ferramenta de lint
+chktex
