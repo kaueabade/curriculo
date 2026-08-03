@@ -1,5 +1,5 @@
 IMAGE_NAME := latex
-TEX_FILE   := sourabh_bajaj_resume.tex
+TEX_FILE   := kaue_abade_curriculo.tex
 
 .DEFAULT_GOAL := help
 
