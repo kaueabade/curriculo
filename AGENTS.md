@@ -14,23 +14,27 @@ Comandos via Makefile:
 
 ```bash
 make                 # lista alvos disponíveis
-make build           # builda a imagem Podman e compila sourabh_bajaj_resume.tex → .pdf
+make build           # builda a imagem Podman e compila kaue_abade_curriculo.tex → .pdf
+make preview         # roda o build e regera o PNG de pré-visualização a partir do PDF
 make lint            # roda chktex -l .chktexrc sobre o .tex
 make clean           # remove arquivos auxiliares do pdflatex (.aux, .log, .out, .synctex.gz, missfont.log)
 ```
 
 Build não tem dependência de sistema além do Podman. `make lint` precisa de
 `chktex` instalado localmente (não faz parte da imagem Podman, que só compila).
+`make preview` precisa de `pdftoppm` (pacote `poppler-utils`) local.
 
 ## Estrutura
 
 ```
-sourabh_bajaj_resume.tex   # fonte do currículo — único arquivo de conteúdo
-resume_preview.png         # screenshot usada no README
-Containerfile              # imagem Alpine + TeX Live usada para compilar
-Makefile                   # alvos de build/lint/clean
-.chktexrc                  # supressões de avisos do ChkTeX específicas deste template
-.github/workflows/         # CI: recompila o PDF a cada push/PR em master e commita o resultado
+kaue_abade_curriculo.tex          # fonte do currículo — único arquivo de conteúdo
+kaue_abade_curriculo-preview.png  # screenshot usada no README, gerada a partir do PDF
+Containerfile                     # imagem Alpine + TeX Live usada para compilar
+Makefile                          # alvos de build/preview/lint/clean
+.chktexrc                         # supressões de avisos do ChkTeX específicas deste template
+.github/workflows/ci.yml          # CI: lint → build → preview (push/PR em master) → commit (só push em master)
+.github/texlive.profile           # perfil do tlmgr usado pelo CI (scheme-infraonly, sem docs/fontes)
+.github/texlive.packages          # pacotes do TeX Live instalados pelo CI, um por linha
 ```
 
 ## Convenções específicas deste repositório
@@ -45,10 +49,25 @@ Makefile                   # alvos de build/lint/clean
 
 ## Gotchas conhecidos
 
-- O workflow `.github/workflows/docker-image.yml` recompila o PDF e faz commit
-  automático do resultado a cada push/PR em `master`. Não é necessário (nem
-  desejável) commitar manualmente o `.pdf` após editar o `.tex` — deixe o CI
-  fazer isso, para evitar divergência entre o `.tex` e o `.pdf` publicado.
+- O workflow `.github/workflows/ci.yml` roda ChkTeX, recompila o PDF e regera o
+  PNG de pré-visualização a cada push em `master` e a cada PR aberto contra
+  `master`. O **commit automático** dos dois artefatos, porém, só acontece no
+  push em `master` (`github.event_name == 'push'`): em PR o checkout é um merge
+  commit em detached HEAD, sem branch para onde fazer push. Não é necessário
+  (nem desejável) commitar manualmente o `.pdf` ou o `-preview.png` após editar
+  o `.tex` — deixe o CI fazer isso no merge, para evitar divergência entre o
+  `.tex` e o que está publicado.
+- O lint roda **antes** do build no CI: um aviso do ChkTeX sai com código 2 e
+  aborta o job, então nada é compilado nem commitado enquanto o `.tex` não
+  estiver limpo.
+- **Há duas listas de dependências do TeX, e elas não se conversam.** O build
+  local usa os pacotes `apk` declarados no `Containerfile` (Alpine); o CI usa os
+  pacotes `tlmgr` declarados em `.github/texlive.packages`. Ao adicionar um
+  `\usepackage` no preâmbulo, atualizar as duas — só o build local passar não
+  garante que o CI compile.
+- O cache do TeX Live no CI tem como chave o hash de `texlive.profile` +
+  `texlive.packages`. Editar qualquer um dos dois invalida o cache e a próxima
+  execução reinstala a distribuição do zero (alguns minutos a mais).
 - `.chktexrc` documenta, em comentário, por que cada regra é suprimida — não
   remover uma supressão sem entender a justificativa ali descrita.
 
