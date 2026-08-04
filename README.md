@@ -13,6 +13,7 @@ Build via Podman, orquestrado pelo Makefile:
 ```sh
 make            # lista todos os alvos disponíveis
 make build      # builda a imagem Podman e compila o PDF
+make preview    # roda o build e regera o PNG de pré-visualização
 make lint       # roda o ChkTeX sobre o .tex (requer chktex instalado localmente)
 make clean      # remove os arquivos auxiliares gerados pelo pdflatex
 ```
