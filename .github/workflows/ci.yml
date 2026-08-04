@@ -6,7 +6,7 @@ on:
     branches: [ master ]
 
 jobs:
-  verify:
+  verify-and-build:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -90,6 +90,7 @@ jobs:
           pdftoppm -png -r 400 -singlefile kaue_abade_curriculo.pdf kaue_abade_curriculo-preview
 
       - name: Commitar o documento e o preview atualizados
+        if: ${{ !env.ACT && github.event_name == 'push' }}
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: atualizando documento e preview do currículo"
