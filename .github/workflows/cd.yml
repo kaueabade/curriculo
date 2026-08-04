@@ -1,0 +1,45 @@
+name: CD - Build e publicação do currículo
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Fazer checkout do repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar o ambiente LaTeX
+        uses: ./.github/actions/setup-texlive
+
+      - name: Executar lint no arquivo LaTeX
+        shell: bash
+        run: |
+          chktex -l .chktexrc kaue_abade_curriculo.tex
+
+      - name: Buildar o arquivo LaTeX em PDF
+        shell: bash
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error kaue_abade_curriculo.tex
+
+      - name: Buildar o preview do arquivo PDF em PNG
+        shell: bash
+        run: |
+          pdftoppm -png -r 400 -singlefile kaue_abade_curriculo.pdf kaue_abade_curriculo-preview
+
+      - name: Commitar o documento e o preview atualizados
+        if: ${{ !env.ACT }}
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: atualizando documento e preview do currículo"
+          file_pattern: kaue_abade_curriculo.pdf kaue_abade_curriculo-preview.png

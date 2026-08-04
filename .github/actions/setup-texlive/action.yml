@@ -1,0 +1,66 @@
+name: Preparar o ambiente LaTeX
+description: >-
+  Instala (ou restaura do cache) a distribuição TeX Live com os pacotes
+  declarados em .github/texlive.packages, além do poppler-utils usado para
+  gerar o preview em PNG.
+
+runs:
+  using: composite
+  steps:
+    - name: Preparar cache da instalação do TeX Live
+      uses: actions/cache@v3
+      id: cache-texlive
+      with:
+        path: ${{ runner.tool_cache }}/texlive
+        key: texlive-${{ hashFiles('.github/texlive.profile', '.github/texlive.packages') }}
+
+    - name: Instalar o TeX Live
+      if: steps.cache-texlive.outputs.cache-hit != 'true'
+      env:
+        TEXLIVE_INSTALL_PREFIX: ${{ runner.tool_cache }}/texlive
+        TEXLIVE_PROFILE_PATH: ${{ github.workspace }}/.github/texlive.profile
+      shell: bash
+      run: |
+        cd ${{ runner.temp }}
+        wget --quiet http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
+        tar -xzf install-tl-unx.tar.gz
+
+        cd install-tl-20*
+        ./install-tl --portable --profile="$TEXLIVE_PROFILE_PATH"
+
+    - name: Inserir o caminho do TeX Live no PATH
+      env:
+        TEXLIVE_INSTALL_PREFIX: ${{ runner.tool_cache }}/texlive
+      shell: bash
+      run: |
+        TLMGR_PATH=$(ls "$TEXLIVE_INSTALL_PREFIX"/bin/*/tlmgr)
+        PLATFORM=$($TLMGR_PATH -print-platform)
+        BINARIES_PATH="$TEXLIVE_INSTALL_PREFIX/bin/$PLATFORM"
+        echo "$BINARIES_PATH" >> $GITHUB_PATH
+
+    - name: Instalar os pacotes do TeX Live
+      if: steps.cache-texlive.outputs.cache-hit != 'true'
+      env:
+        TEXLIVE_PACKAGES_PATH: ${{ github.workspace }}/.github/texlive.packages
+      shell: bash
+      run: |
+        TEXLIVE_PACKAGES=()
+
+        while IFS= read -r pkg; do
+          TEXLIVE_PACKAGES+=("$pkg")
+        done < <(grep --invert-match --extended-regexp '^(\s*#.*)?$' "$TEXLIVE_PACKAGES_PATH")
+
+        tlmgr install "${TEXLIVE_PACKAGES[@]}"
+
+    - name: Atualizar o TeX Live
+      if: steps.cache-texlive.outputs.cache-hit == 'true'
+      shell: bash
+      run: |
+        tlmgr update --self
+        tlmgr update --all
+
+    - name: Instalar o poppler-utils
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install --yes --no-install-recommends poppler-utils
