@@ -10,9 +10,13 @@ combinante, i sem ponto seguido de acento, título de seção partido ou palavra
 quebrada por hifenização. Os títulos esperados vêm dos `\section` do .tex, de
 modo que o check acompanha mudanças de conteúdo sem manutenção.
 
+Opcionalmente, reprova também acima de um número de páginas (`--max-paginas`) ou
+quando falta uma palavra-chave (`--keywords`).
+
 A extração usa pdfminer.six pela severidade, ele entrega os defeitos sem
 normalizar.
 """
+import argparse
 import re
 import sys
 import unicodedata
@@ -101,7 +105,45 @@ def checar_hifenizacao(texto):
     return "palavra partida por hifenização: " + ", ".join(quebradas)
 
 
-def checar(caminho_pdf, caminho_tex):
+def checar_paginas(texto, maximo):
+    # O pdfminer encerra cada página com um form feed
+    paginas = texto.count("\f")
+    if maximo is None or paginas <= maximo:
+        return None
+
+    return f"documento com {paginas} páginas, o limite é {maximo}"
+
+
+def normalizar(texto):
+    texto = unicodedata.normalize("NFC", texto).casefold()
+    # A quebra de linha após hífen ou barra não separa o termo ("SD-\nWAN")
+    texto = re.sub(r"([-/])\s*\n\s*", r"\1", texto)
+
+    return " ".join(texto.split())
+
+
+def contem_keyword(texto_normalizado, keyword):
+    # `\b` não serve de fronteira para termos como "C++", os símbolos no lookahead
+    # impedem que "C" case com "C++" ou "C#"
+    termo = re.escape(normalizar(keyword))
+
+    return re.search(rf"(?<!\w){termo}(?![\w+#])", texto_normalizado) is not None
+
+
+def checar_keywords(texto, keywords):
+    normalizado = normalizar(texto)
+    ausentes = []
+    for keyword in keywords:
+        if not contem_keyword(normalizado, keyword):
+            ausentes.append(keyword)
+
+    if not ausentes:
+        return None
+
+    return "palavra-chave ausente: " + ", ".join(ausentes)
+
+
+def checar(caminho_pdf, caminho_tex, max_paginas=None, keywords=()):
     texto = extract_text(caminho_pdf)
     secoes = ler_secoes(caminho_tex)
 
@@ -111,17 +153,32 @@ def checar(caminho_pdf, caminho_tex):
         checar_i_sem_ponto(texto),
         checar_secoes(texto, secoes),
         checar_hifenizacao(texto),
+        checar_paginas(texto, max_paginas),
+        checar_keywords(texto, keywords),
     ]
 
     return [falha for falha in resultados if falha is not None]
 
 
-def main():
-    if len(sys.argv) != 3:
-        sys.exit("uso: ats-check.py <pdf> <tex>")
+def separar_keywords(valor):
+    return [termo.strip() for termo in valor.split(",") if termo.strip()]
 
-    caminho_pdf, caminho_tex = sys.argv[1], sys.argv[2]
-    falhas = checar(caminho_pdf, caminho_tex)
+
+def ler_argumentos():
+    parser = argparse.ArgumentParser(prog="ats-check.py")
+    parser.add_argument("pdf")
+    parser.add_argument("tex")
+    parser.add_argument("--max-paginas", type=int, metavar="N")
+    parser.add_argument("--keywords", type=separar_keywords, default=[],
+                        metavar="A,B", help="termos obrigatórios, separados por vírgula")
+
+    return parser.parse_args()
+
+
+def main():
+    args = ler_argumentos()
+    caminho_pdf = args.pdf
+    falhas = checar(caminho_pdf, args.tex, args.max_paginas, args.keywords)
 
     if not falhas:
         print(f"ats-check: {caminho_pdf} extrai limpo")
