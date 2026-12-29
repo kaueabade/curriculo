@@ -26,7 +26,13 @@ Build não tem dependência de sistema além do Podman. `make lint` precisa de
 
 ## Convenções específicas deste repositório
 
-- Fonte: `mathpazo`. Títulos de seção em negrito, sem marcador/tópico antes do nome.
+- Fonte: `tgpagella` (TeX Gyre Pagella, clone de Palatino) com
+  `\usepackage[T1]{fontenc}`. A extração de texto do PDF limita a escolha, a fonte
+  precisa ter **glifos acentuados precompostos** e **versalete real**.
+  Sem a primeira, cada acento vira um glifo separado e `ção` sai do extrator como
+  `c`+cedilha e `í` como `ı`+agudo.
+  Sem a segunda, o `\scshape` dos títulos escala maiúsculas e o extrator quebra a
+  palavra em `F ORMAÇÃO`.
 - Intervalos de data usam en-dash espaçado (`--`) — é o estilo tipográfico
   correto para esse caso, não "corrigir" para hífen simples mesmo que o
   ChkTeX reclame (ver regra 8 em `.chktexrc`).
