@@ -63,6 +63,10 @@ Build não tem dependência de sistema além do Podman. `make lint` precisa de
 - O cache do TeX Live tem como chave o hash de `texlive.profile` +
   `texlive.packages`. Editar qualquer um dos dois invalida o cache e a próxima
   execução reinstala a distribuição do zero (alguns minutos a mais).
+- **Todo ícone da FontAwesome precisa de um `\pdfglyphtounicode`.** A fonte não
+  traz mapeamento próprio, então sem a declaração o extrator inventa um caractere
+  no meio da linha. Ao acrescentar um `\fa...`, descobrir o nome do glifo
+  (`mutool show <pdf> | grep CharSet`) e declará-lo.
 - `.chktexrc` documenta, em comentário, por que cada regra é suprimida — não
   remover uma supressão sem entender a justificativa ali descrita.
 
