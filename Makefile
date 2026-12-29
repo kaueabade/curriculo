@@ -20,7 +20,10 @@ preview: build ## Regera o PNG de pré-visualização a partir da 1ª página do
 lint: ## Roda o ChkTeX sobre o .tex (precisa de chktex instalado localmente)
 	chktex -l .chktexrc "$(FILE_NAME).tex"
 
+ats-check: build ## Verifica se o texto extraído do PDF sobrevive a um ATS (precisa de uv)
+	uv run scripts/ats-check.py "$(FILE_NAME).pdf" "$(FILE_NAME).tex"
+
 clean: ## Remove os arquivos auxiliares gerados pelo pdflatex
 	rm -f *.aux *.log *.out *.synctex.gz missfont.log
 
-.PHONY: help podman-build build preview lint clean
+.PHONY: help podman-build build preview lint ats-check clean
