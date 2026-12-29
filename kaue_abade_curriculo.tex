@@ -48,6 +48,15 @@
 % Garante que o PDF gerado seja legível por sistemas/compatível com ATS
 \pdfgentounicode=1
 
+% A FontAwesome não traz mapeamento Unicode, então cada ícone precisa declarar o
+% texto que o extrator deve ler no lugar dele
+\pdfglyphtounicode{phone}{0054 0065 006C}                        % Tel
+\pdfglyphtounicode{envelope}{0045 002D 006D 0061 0069 006C}      % E-mail
+\pdfglyphtounicode{alt}{}
+\pdfglyphtounicode{linkedin}{004C 0069 006E 006B 0065 0064 0049 006E} % LinkedIn
+\pdfglyphtounicode{map}{004C 006F 0063 0061 006C}                % Local
+\pdfglyphtounicode{marker}{}
+
 %-------------------------
 % Comandos personalizados
 \newcommand{\resumeItem}[2]{
