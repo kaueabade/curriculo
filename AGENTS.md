@@ -17,12 +17,15 @@ make                 # lista alvos disponíveis
 make build           # builda a imagem Podman e compila kaue_abade_curriculo.tex → .pdf
 make preview         # roda o build e regera o PNG de pré-visualização a partir do PDF
 make lint            # roda chktex -l .chktexrc sobre o .tex
+make ats-check       # builda e verifica se o texto extraído do PDF sobrevive a um ATS
 make clean           # remove arquivos auxiliares do pdflatex (.aux, .log, .out, .synctex.gz, missfont.log)
 ```
 
 Build não tem dependência de sistema além do Podman. `make lint` precisa de
 `chktex` instalado localmente (não faz parte da imagem Podman, que só compila).
-`make preview` precisa de `pdftoppm` (pacote `poppler-utils`) local.
+`make preview` precisa de `pdftoppm` (pacote `poppler-utils`) local. `make
+ats-check` precisa de `uv`, que resolve o `pdfminer.six` a partir do cabeçalho
+PEP 723 do próprio script.
 
 ## Convenções específicas deste repositório
 
@@ -74,6 +77,7 @@ Build não tem dependência de sistema além do Podman. `make lint` precisa de
 
 ```text
 kaue_abade_curriculo.tex          # fonte do currículo — único arquivo de conteúdo
+scripts/ats-check.py              # checa a extração de texto do PDF (alvo `make ats-check`)
 kaue_abade_curriculo-preview.png  # screenshot usada no README, gerada a partir do PDF
 Containerfile                     # imagem Alpine + TeX Live usada para compilar
 Makefile                          # alvos de build/preview/lint/clean
