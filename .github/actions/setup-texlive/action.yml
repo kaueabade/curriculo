@@ -2,7 +2,7 @@ name: Preparar o ambiente LaTeX
 description: >-
   Instala (ou restaura do cache) a distribuição TeX Live com os pacotes
   declarados em .github/texlive.packages, além do poppler-utils usado para
-  gerar o preview em PNG.
+  gerar o preview em PNG e do uv usado para rodar o ats-check.
 
 runs:
   using: composite
@@ -64,3 +64,6 @@ runs:
       run: |
         sudo apt-get update
         sudo apt-get install --yes --no-install-recommends poppler-utils
+
+    - name: Instalar o uv
+      uses: astral-sh/setup-uv@v5

@@ -82,8 +82,8 @@ kaue_abade_curriculo-preview.png  # screenshot usada no README, gerada a partir 
 Containerfile                     # imagem Alpine + TeX Live usada para compilar
 Makefile                          # alvos de build/preview/lint/clean
 .chktexrc                         # supressões de avisos do ChkTeX específicas deste template
-.github/workflows/ci.yml          # CI: PR contra master — lint → build → preview → artefatos (não commita)
-.github/workflows/cd.yml          # CD: push em master — lint → build → preview → commit dos artefatos
+.github/workflows/ci.yml          # CI: PR contra master — lint → build → ats-check → preview → artefatos (não commita)
+.github/workflows/cd.yml          # CD: push em master — lint → build → ats-check → preview → commit dos artefatos
 .github/actions/setup-texlive/    # composite action com o setup do TeX Live, compartilhada pelos dois workflows
 .github/texlive.profile           # perfil do tlmgr usado pelo CI/CD (scheme-infraonly, sem docs/fontes)
 .github/texlive.packages          # pacotes do TeX Live instalados pelo CI/CD, um por linha

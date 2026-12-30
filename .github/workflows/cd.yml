@@ -32,6 +32,11 @@ jobs:
         run: |
           pdflatex -interaction=nonstopmode -halt-on-error kaue_abade_curriculo.tex
 
+      - name: Verificar a extração de texto do PDF
+        shell: bash
+        run: |
+          uv run scripts/ats-check.py kaue_abade_curriculo.pdf kaue_abade_curriculo.tex
+
       - name: Buildar o preview do arquivo PDF em PNG
         shell: bash
         run: |
